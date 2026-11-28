@@ -8,18 +8,31 @@ const app = new App({
     socketMode: true
 });
 
-app.command("/shout-at-dhruv", async({command, ack, respond}) => {
+app.command("/shout-at-dhruv", async({command, client, ack, respond}) => {
     const start = Date.now();
     await ack();
     const latency = Date.now() - start;
-    await respond({text: `<@U0AFQHFEXPW> lock tf in (from <@${command.user_id}>)`})
+    await client.chat.postMessage({
+        channel: 'C0BJKG6KXM0',
+        text: `<@U0AFQHFEXPW> lock tf in (from <@${command.user_id}>)`
+    });
 });
 
-app.event('channel_joined', async ({event, client, logger})  => {
-    const start = Date.now();
-    const latency = Date.now() - start;
-    await respond({text: `hi <@${event.user_id}>)! welcome to dhruv's personal channel (<@U0AFQHFEXPW> come say hi)`});
+app.event('member_joined_channel', async ({event, client, logger})  => {
+    const myChannel = 'C0BJKG6KXM0'
+    if (myChannel == event.channel) {
+    try {
+        const result = await client.chat.postMessage({
+            channel: 'C0BJKG6KXM0',
+            text: `hi <@${event.user}>! welcome to dhruv's personal channel (<@U0AFQHFEXPW> come say hi)`
+        });
+        logger.info(result);
+    } catch (error) {
+        logger.error(error);
+    }
+}
 });
+
 
 (async () => {
     await app.start();
