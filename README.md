@@ -12,6 +12,8 @@ This bot is themed after one of my favorite fictional characters, Shinonome Ena 
 | Command | What it does |
 | --- | --- |
 | /shout-at-dhruv | sends a message shouting at me, pinging me and crediting the person that sent the message.|
+<img width="331" height="63" alt="image" src="https://github.com/user-attachments/assets/658e34dd-ac8a-4943-885a-d409086a1c6d" />
+_a wonderful image of me shouting at myself via the bot_
 
 ---
 ## Future Plans ##
