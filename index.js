@@ -1,6 +1,8 @@
 require("dotenv").config();
 
 const{ App } = require("@slack/bolt");
+const nodeCron = require("node-cron");
+const reviews = true
 
 const app = new App({
     token: process.env.botuseroauth,
@@ -33,6 +35,26 @@ app.event('member_joined_channel', async ({event, client, logger})  => {
 }
 });
 
+const job = nodeCron.schedule("16 7 * * *", async () => {
+    const result = await app.client.chat.postMessage({
+        channel: 'C0BJKG6KXM0',
+        text: `good morning <@U0AFQHFEXPW> you better do your reviews today or else im sliming you out`
+    });
+});
+
+const job = nodeCron.schedule("0 23 * * *", async () => {
+    if (!reviews) {
+        const result = await app.client.chat.postMessage({
+            channel: 'C0BJKG6KXM0',
+            text: `<@U0AFQHFEXPW> WHY DIDN'T YOU DO YOUR REVIEWS LOCK TF IN`
+        });
+    } else {
+        const result = await app.client.chat.postMessage({
+            channel: 'C0BJKG6KXM0',
+            text: `good job <@U0AFQHFEXPW> you actually did your reviews for once`
+        });
+    }
+});
 
 (async () => {
     await app.start();
