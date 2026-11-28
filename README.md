@@ -8,6 +8,12 @@ I decided that I wanted to make a Slackbot for my personal channel, and I though
 This bot is themed after one of my favorite fictional characters, Shinonome Ena from Project Sekai: Colorful Stage ft. Hatsune Miku! She pings me daily, once in the morning and at night, reminding me to do reviews and shouting at me if I don't do them.
 
 ---
-Commands:
+## Commands: ##
+| Command | What it does |
+| --- | --- |
 | /shout-at-dhruv | sends a message shouting at me, pinging me and crediting the person that sent the message.|
+
+---
+## Future Plans ##
+I'll likely add more commands, and make the bot be able to interact with people in more ways.
 
